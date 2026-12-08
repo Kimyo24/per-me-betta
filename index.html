@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#381b29">
+<title>Per me Betta è:</title>
+<meta name="description" content="Il nostro primo mese, da sfogliare insieme.">
+<link rel="stylesheet" href="style.css">
+<script defer src="album-data.js?v=20261208-risk20"></script>
+<script defer src="album.js?v=20261208-risk20"></script>
+</head>
+<body>
+<main class="album-shell">
+<section class="cover" id="cover" aria-labelledby="titolo">
+  <div class="cover-copy">
+    <p class="cover-mark" aria-hidden="true">B <span>♡</span> G</p>
+    <p class="cover-kicker">Il nostro primo mese</p>
+    <h1 id="titolo">Per me<br><em>Betta</em> è:</h1>
+    <button class="cover-open" id="open-cover" type="button">Apri l’album <span aria-hidden="true">♡</span></button>
+  </div>
+  <figure class="cover-portrait">
+    <img src="assets/33.webp" alt="Betta e Giuseppe vicini" fetchpriority="high">
+  </figure>
+</section>
+<section class="reader" id="reader" aria-label="Album da sfogliare" hidden>
+<header class="reader-toolbar">
+  <button class="quiet" type="button" id="back-cover">Copertina</button>
+  <div><button class="quiet" type="button" id="open-index">Indice</button><button type="button" class="quiet" id="open-music">♫ Playlist</button></div>
+</header>
+<div id="spreads">
+<div class="book" id="book">
+<div class="page photo-page">
+<div class="photo-frame" id="photo-frame"></div>
+<div class="photo-foot"><span id="counter" aria-live="polite"></span><button class="like-button" id="favorite" type="button" aria-label="Mi piace" aria-pressed="false"><span aria-hidden="true">♡</span> Mi piace</button></div>
+</div>
+<div class="page note-page">
+<h3>Un pensiero per<br>questo ricordo</h3>
+<ul id="notes" aria-label="Commenti per questo ricordo"></ul>
+<form id="comment-form">
+<label for="comment">Lascia un commento</label>
+<textarea id="comment" maxlength="700" rows="3" placeholder="Cosa ti ricorda questo momento?"></textarea>
+<div class="note-actions"><button class="primary" type="submit">Salva il pensiero</button><button type="button" class="quiet" id="share-notes">Condividi i pensieri</button></div>
+</form>
+<p class="hint">I pensieri si salvano su questo dispositivo.</p>
+<p id="note-status" role="status"></p>
+</div>
+</div>
+<section class="last-spread" id="last-spread" aria-labelledby="last-heading" hidden>
+  <div class="last-letter">
+    <div class="final-seal" aria-hidden="true"><span>✦</span><span class="letter-heart">♡</span><span>✧</span></div>
+    <p class="kicker">Per te, Betta</p>
+    <p class="letter-text">E alla fine ti amo immensamente come sei, nella tua gioia nella tua voglia nel tuo voler esplorare nel tuo saper capire nel tuo saper fare la bambina. Ti amo così come sei</p>
+    <p class="signature">Giuseppe</p>
+  </div>
+  <div class="last-gift">
+    <h2 id="last-heading">Non ci resta che crearlo insieme il nostro album</h2>
+    <img class="delivery" src="assets/spedizione.jpg" loading="lazy" alt="Schermata della spedizione dell’album">
+  </div>
+</section>
+<section class="closing-spread" id="closing-spread" aria-labelledby="closing-heading" hidden>
+  <div class="closing-copy">
+    <span class="closing-heart" aria-hidden="true">♡</span>
+    <h2 id="closing-heading">L’ultimo nostro ricordo insieme…</h2>
+    <button class="closing-button" id="close-album" type="button">Chiudi l’album</button>
+  </div>
+  <figure class="closing-film">
+    <video id="final-video" src="assets/finale.mp4" poster="assets/finale.webp" preload="none" playsinline controls aria-label="L’ultimo nostro ricordo insieme"></video>
+    <figcaption><button id="video-toggle" class="closing-button" type="button">▶ Riproduci il video</button></figcaption>
+    <p id="video-status" role="status"></p>
+  </figure>
+</section>
+</div>
+<div class="pager"><button class="outline" id="prev" type="button"><span aria-hidden="true">‹</span> Precedente</button><progress id="progress" value="1" aria-label="Avanzamento nell’album"></progress><button class="outline" id="next" type="button">Successivo <span aria-hidden="true">›</span></button></div>
+</section>
+</main>
+<aside class="miniplayer" id="mini" hidden aria-label="Musica dell’album"><button type="button" id="mini-toggle" class="icon" aria-label="Riproduci musica">▶</button><button type="button" id="mini-details"><small id="mini-caption">La nostra playlist</small><span id="mini-title"></span></button></aside>
+<dialog id="index-dialog" aria-labelledby="index-heading"><div class="dialog-body"><div class="dialog-head"><h2 id="index-heading">Indice dei ricordi</h2><button class="icon close" type="button" aria-label="Chiudi">×</button></div><button id="filter" class="outline" type="button" aria-pressed="false">♡ Solo Mi piace</button><div id="grid" class="grid"></div><button class="quiet index-end" id="open-ending" type="button">Vai alla dedica finale</button></div></dialog>
+<dialog id="music-dialog" aria-labelledby="music-heading"><div class="dialog-body"><div class="dialog-head"><h2 id="music-heading">La nostra playlist</h2><button class="icon close" type="button" aria-label="Chiudi">×</button></div><ol id="tracklist"></ol><div class="audio-controls"><button class="outline" id="prev-track" type="button">Brano precedente</button><button class="outline" id="next-track" type="button">Brano successivo</button></div><audio id="audio" controls preload="metadata" playsinline></audio><p id="audio-status" role="status"></p></div></dialog>
+<dialog id="zoom-dialog" aria-label="Foto ingrandita"><div class="dialog-body zoom"><button class="icon close" type="button" aria-label="Chiudi foto">×</button><img id="zoom-photo" alt=""></div></dialog>
+</body>
+</html>
